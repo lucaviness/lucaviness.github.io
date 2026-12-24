@@ -85,5 +85,5 @@ for g in getattr(W0,'geoms',[W0]):
     for r in [g.exterior,*[i for i in g.interiors if abs(shape({'type':'Polygon','coordinates':[list(i.coords)]}).area)>12]]:
         c=list(r.coords)[:-1];d+='M'+'L'.join(f'{a:.1f} {b:.1f}' for a,b in c)+'z'
 col={500:'#f9e9e0',1000:'#f3d8ca',2000:'#eac2ae',3000:'#dfa991',4000:'#d2917a'}
-svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}"><g stroke="#c5775a" stroke-width="1.1" stroke-linejoin="round">'+"".join(f'<path fill="{col[l]}" d="{p}"/>' for l,p in out)+f'</g><path fill="#d3e3ee" fill-rule="evenodd" stroke="#6f93ab" stroke-width="1.1" stroke-linejoin="round" d="{d}"/></svg>'
+svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}"><g stroke="#c5775a" stroke-width="1.1" stroke-linejoin="round">'+"".join(f'<path fill="{col[l]}" d="{p}"/>' for l,p in out)+f'</g><path fill="#d6effb" fill-rule="evenodd" stroke="#6f93ab" stroke-width="1.1" stroke-linejoin="round" d="{d}"/></svg>'
 (ROOT/'files/bay-terrain.svg').write_text(svg);print('svg',len(svg),'water',len(d))
