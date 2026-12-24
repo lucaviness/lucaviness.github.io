@@ -15,6 +15,10 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="The top of an approach plate for Luca Caviness, over the San Francisco Bay Area">
     <meta name="twitter:card" content="summary_large_image">
+    <script>
+        // Keep the night chart on through a reload; set before the page draws so it doesn't flash white
+        try { if (sessionStorage.getItem('night') === 'true') document.documentElement.classList.add('night'); } catch {}
+    </script>
     <link rel="icon" href="files/paper-airplane.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/plate.css?v=3">
 </head>
@@ -108,8 +112,14 @@
     <script>
         // The paper airplane switches between the day and night chart
         const plane = document.querySelector('.plane');
+        const root = document.documentElement;
+        plane.setAttribute('aria-pressed', root.classList.contains('night'));
         plane.addEventListener('click', () => {
-            const flip = () => plane.setAttribute('aria-pressed', document.documentElement.classList.toggle('night'));
+            const flip = () => {
+                const night = root.classList.toggle('night');
+                plane.setAttribute('aria-pressed', night);
+                try { sessionStorage.setItem('night', night); } catch {}
+            };
             const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (document.startViewTransition && !still) document.startViewTransition(flip); else flip();
         });
