@@ -153,6 +153,11 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   .explained .ask { right: calc(100% + 1.6em); top: 4.2em; bottom: auto; font-size: 2.7em; }
 }
 @media (max-width: 999px), (max-aspect-ratio: 13/10) { body { --top: clamp(3rem, 12vw, 8rem); --least: 16rem; } .explained .pen.loop path { transition-duration: .8s, .01s; transition-delay: .85s; } }
+/* On phones, fill the screen: just enough room above for the top note, and a sliver below */
+@media (max-width: 600px) and (max-aspect-ratio: 13/10) {
+  body { --gap: 6px; --top: 10vw; }
+  .plate { width: min(100% - 8vw, max(var(--least), (var(--vh) - 2 * var(--gap) - var(--top)) / 1.855)); }
+}
 /* With Reduce Motion on, nothing moves: each piece fades in, in the same order */
 @media (prefers-reduced-motion: reduce) {
   .explained .pen .ink, .explained .pen path { transition: opacity .4s var(--t); }
