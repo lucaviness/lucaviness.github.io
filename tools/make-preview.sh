@@ -15,6 +15,7 @@ page = page.replace("<head>", f'<head><base href="{root.as_uri()}/">', 1)
 page = page.replace("</head>", """<style>
 body { display: block !important; min-height: 0 !important; margin: 0 !important; }
 .plate { width: 1084px !important; margin: 28px 0 0 0 !important; position: absolute; left: 0; top: 0; }
+.ask { display: none; }
 </style><script>addEventListener("load", () => {
   const box = document.querySelector(".frame").getBoundingClientRect();
   document.querySelector(".plate").style.left = (innerWidth - box.width) / 2 - box.left + "px";
