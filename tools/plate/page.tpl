@@ -16,7 +16,7 @@
     <meta property="og:image:alt" content="The top of an approach plate for Luca Caviness, over the San Francisco Bay Area">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="files/paper-airplane.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/plate.css?v=2">
+    <link rel="stylesheet" href="css/plate.css?v=3">
 </head>
 
 <body>
@@ -28,7 +28,7 @@
                     <p class="place">BAY AREA, CALIF</p>
                 </div>
                 <div class="brand">
-                    <p class="word"><svg viewBox="0 0 80 44" aria-hidden="true"><path d="M0 26L80 0L50 24z"/><path d="M0 26L50 24L44 44z" fill="#8a8a8a"/><path d="M0 26L53 25L72 36z"/></svg>LUCAVINESS</p>
+                    <p class="word"><button class="plane" type="button" aria-label="Night chart" aria-pressed="false"><svg viewBox="0 0 80 44" aria-hidden="true"><path d="M0 26L80 0L50 24z"/><path d="M0 26L50 24L44 44z" fill="#8a8a8a"/><path d="M0 26L53 25L72 36z"/></svg></button>LUCAVINESS</p>
                     <p class="index">23 DEC 26 <b>11-1</b></p>
                 </div>
                 <div class="right">
@@ -100,11 +100,20 @@
             </main>
 
             <footer class="foot">
-                <p>CHANGES: Initial chart.</p>
+                <p>CHANGES: Night mode.</p>
                 <p>© LUCAVINESS, 2026. NOT FOR NAVIGATION.</p>
             </footer>
         </div>
     </div>
+    <script>
+        // The paper airplane switches between the day and night chart
+        const plane = document.querySelector('.plane');
+        plane.addEventListener('click', () => {
+            const flip = () => plane.setAttribute('aria-pressed', document.documentElement.classList.toggle('night'));
+            const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (document.startViewTransition && !still) document.startViewTransition(flip); else flip();
+        });
+    </script>
 </body>
 
 </html>
