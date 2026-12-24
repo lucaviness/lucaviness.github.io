@@ -20,7 +20,7 @@
         try { if (sessionStorage.getItem('night') === 'true') document.documentElement.classList.add('night'); } catch {}
     </script>
     <link rel="icon" href="files/paper-airplane.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/plate.css?v=4">
+    <link rel="stylesheet" href="css/plate.css?v=5">
 </head>
 
 <body>

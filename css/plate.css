@@ -69,13 +69,14 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .heading h1 { font-size: 3.7em; }
 .proc { font-size: 3.4em; margin-top: .05em; }
 .brand { text-align: center; }
-.brand .word { font-size: 2.7em; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: .35em; }
+.brand .word { font-size: 2.7em; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: .35em; position: relative; left: -.85em; }
 .brand .word svg { width: 2em; height: 1.1em; margin: -.1em 0; }
 /* The finger-sized tap area around the airplane is invisible */
 .plane { position: relative; display: block; background: none; border: 0; color: inherit; font: inherit; line-height: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .plane::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 40px); height: max(100%, 40px); transform: translate(-50%, -50%); }
 .plane:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.brand .index { font-size: 2em; margin-top: .3em; display: flex; justify-content: center; align-items: center; gap: .6em; }
+/* As on real plates, the oval is centered on the page, the date hangs to its left, and the logo sits a little left of center */
+.brand .index { font-size: 2em; margin-top: .3em; display: grid; grid-template-columns: 1fr auto 1fr; justify-items: end; align-items: center; gap: .6em; white-space: nowrap; }
 /* Jeppesen's index oval: a deliberate exception to the site's sharp-corners rule */
 .brand .index b { border: .1em solid; border-radius: 1em; padding: .2em .5em .14em; font-weight: 400; font-size: 1.25em; line-height: 1; }
 
