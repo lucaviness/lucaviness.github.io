@@ -20,7 +20,7 @@
         try { if (sessionStorage.getItem('night') === 'true') document.documentElement.classList.add('night'); } catch {}
     </script>
     <link rel="icon" href="files/paper-airplane.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/plate.css?v=3">
+    <link rel="stylesheet" href="css/plate.css?v=4">
 </head>
 
 <body>
@@ -72,6 +72,8 @@
 
                 <section class="plan" aria-label="Plan view">
                     {{PLANW}}
+                    <button class="morse" type="button" style="left: 72.4%; top: 60%; width: 26.5%; height: 5.54%" data-ident="ILWC" aria-label="Play the ILWC Morse code"></button>
+                    <button class="morse" type="button" style="left: 77.24%; top: 70.89%; width: 17.56%; height: 4.95%" data-ident="OAK" aria-label="Play the OAK Morse code"></button>
                 </section>
 
                 <section class="profile" aria-label="Profile view: how I got here">
@@ -104,7 +106,7 @@
             </main>
 
             <footer class="foot">
-                <p>CHANGES: Night mode.</p>
+                <p>CHANGES: Night mode and morse code.</p>
                 <p>© LUCAVINESS, 2026. NOT FOR NAVIGATION.</p>
             </footer>
         </div>
@@ -123,6 +125,39 @@
             const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (document.startViewTransition && !still) document.startViewTransition(flip); else flip();
         });
+
+        // The ILS and OAK boxes play their Morse code, at the 1020 Hz tone real stations use. Tap again to stop.
+        const MORSE = { I: '..', L: '.-..', W: '.--', C: '-.-.', O: '---', A: '.-', K: '-.-' };
+        const DOT = 0.12;
+        let audio, playing;
+        const stop = () => { if (playing) { playing.tone.onended = null; playing.tone.stop(); playing = null; } };
+        for (const box of document.querySelectorAll('.morse')) {
+            box.addEventListener('click', () => {
+                const again = playing?.box === box;
+                stop();
+                if (again) return;
+                audio ??= new (window.AudioContext || window.webkitAudioContext)();
+                audio.resume();
+                const tone = audio.createOscillator(), key = audio.createGain();
+                tone.frequency.value = 1020;
+                key.gain.value = 0;
+                tone.connect(key).connect(audio.destination);
+                let t = audio.currentTime + 0.08;
+                for (const letter of box.dataset.ident) {
+                    for (const mark of MORSE[letter]) {
+                        const end = t + (mark === '-' ? 3 : 1) * DOT;
+                        key.gain.setTargetAtTime(0.16, t, 0.003);
+                        key.gain.setTargetAtTime(0, end, 0.003);
+                        t = end + DOT;
+                    }
+                    t += 2 * DOT;
+                }
+                tone.start();
+                tone.stop(t);
+                playing = { box, tone };
+                tone.onended = () => { playing = null; };
+            });
+        }
     </script>
 </body>
 

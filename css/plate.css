@@ -15,26 +15,29 @@
   --thin: .2em;
 }
 
-/* Night chart: tap the paper airplane. The drawings carry their own black and white, so those are swapped here too. */
-:root.night {
-  color-scheme: dark;
-  --ink: #f2f2ef;
-  --paper: #000;
-  --link: #8fb8e8;
-  --grey: #9c9c9c;
+/* Night chart: tap the paper airplane. The drawings carry their own black and white, so those are swapped here too. Screen only: it always prints as the paper chart. */
+.by-night { display: none; }
+@media screen {
+  :root.night {
+    color-scheme: dark;
+    --ink: #f2f2ef;
+    --paper: #000;
+    --link: #8fb8e8;
+    --grey: #9c9c9c;
+  }
+  .night svg { fill: var(--ink); }
+  .night [fill="#000"] { fill: var(--ink); }
+  .night [fill="#fefefe"] { fill: var(--paper); }
+  .night [stroke="#000"] { stroke: var(--ink); }
+  .night [stroke="#fefefe"] { stroke: var(--paper); }
+  .night [stroke="#747474"] { stroke: var(--grey); }
+  .night .map .terr { fill: #d3936f; }
+  .night .terr[stroke="#f9e9e0"] { stroke: #2b1d16; }
+  .night .terr[stroke="#f3d8ca"] { stroke: #40291d; }
+  .night .comms .cell .v { text-decoration-color: #6a6a6a; }
+  .night .by-day { display: none; }
+  .night .by-night { display: inline; }
 }
-.night svg { fill: var(--ink); }
-.night [fill="#000"] { fill: var(--ink); }
-.night [fill="#fefefe"] { fill: var(--paper); }
-.night [stroke="#000"] { stroke: var(--ink); }
-.night [stroke="#fefefe"] { stroke: var(--paper); }
-.night [stroke="#747474"] { stroke: var(--grey); }
-.night .map .terr { fill: #d3936f; }
-.night .terr[stroke="#f9e9e0"] { stroke: #2b1d16; }
-.night .terr[stroke="#f3d8ca"] { stroke: #40291d; }
-.night .comms .cell .v { text-decoration-color: #6a6a6a; }
-.by-night, .night .by-day { display: none; }
-.night .by-night { display: inline; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; }
@@ -114,6 +117,12 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .map .grey, .map .grey text { fill: var(--grey); font-family: 'Jepp Serif', serif; }
 .map .terr { fill: #a9573a; font-family: 'Jepp Sans Narrow', sans-serif; }
 
+/* Invisible buttons over the ILS and OAK boxes: they play the Morse code */
+.plan { position: relative; }
+.morse { position: absolute; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.morse::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 30px); transform: translateY(-50%); }
+.morse:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
 /* Profile view */
 .profile { border-bottom: var(--thin) solid; }
 .profile svg { display: block; width: 100%; height: auto; }
@@ -150,4 +159,10 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 .fixes { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-@media print { .plate { width: 100%; margin: 0; } }
+/* Prints as one 5.5 x 8.5 inch plate, the size of a Jeppesen binder page, with room for the holes on the left */
+@page { size: 5.5in 8.5in; margin: 0; }
+@media print {
+  body { display: block; min-height: 0; }
+  .plate { width: 4.4in; margin: .26in 0 0 .8in; break-inside: avoid; }
+  a { text-decoration: none; }
+}
