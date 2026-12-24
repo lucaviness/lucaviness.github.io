@@ -33,7 +33,7 @@
                 </div>
                 <div class="brand">
                     <p class="word"><button class="plane" type="button" aria-label="Night chart" aria-pressed="false"><svg viewBox="0 0 80 44" aria-hidden="true"><path d="M0 26L80 0L50 24z"/><path d="M0 26L50 24L44 44z" fill="#8a8a8a"/><path d="M0 26L53 25L72 36z"/></svg></button>LUCAVINESS</p>
-                    <p class="index">23 DEC 26 <b>11-1</b></p>
+                    <p class="index">24 DEC 26 <b>11-1</b></p>
                 </div>
                 <div class="right">
                     <h1>LUCA CAVINESS</h1>
