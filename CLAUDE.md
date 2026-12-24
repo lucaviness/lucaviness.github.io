@@ -33,9 +33,10 @@ The personal website of Luca Caviness, at lucaviness.com, hosted on GitHub Pages
 
 - **It should be a beautiful, accurate approach plate.** Check details against real Jeppesen plates before adding or changing them.
 - The plate keeps the same proportions on every screen and never reflows. On phones the whole plate fits the screen without scrolling, and people pinch to zoom. On a computer about three quarters shows at first and the rest scrolls.
-- The page is static, with one hidden exception: tapping the paper airplane switches to a night chart and back. The choice survives a reload (kept in `sessionStorage`), but a new visit starts on the day chart. Night colors are in `css/plate.css` (`:root.night`) and `tools/plate/build.py` (`NIGHT`, for the map); check both charts after changing colors.
+- The page is static, with two hidden exceptions that nothing on the page mentions. Tapping the ILS or OAK box plays its Morse code (the buttons are placed in `page.tpl`; move them if the boxes move in `build.py`). Tapping the paper airplane switches to a night chart and back. The choice survives a reload (kept in `sessionStorage`), but a new visit starts on the day chart. Night colors are in `css/plate.css` (`:root.night`) and `tools/plate/build.py` (`NIGHT`, for the map); check both charts after changing colors.
 - **Always use sharp corners (border-radius: 0).** The only exceptions are shapes that are rounded on real plates: the 11-1 oval, the ILS bubble and the VOR box.
 - The water stays pale blue with an outline. Jeppesen's lavender was tried and turned down.
+- It prints as one 5.5 x 8.5 inch page, always as the day chart, with room for binder holes on the left.
 - Keep the wording plain. The links row is small and low-key.
 - Invented on purpose: SNRAF, BAINN and its 900′, MTTAM, the missed approach, and the names MAINE, SIMMS and BEARS (at the real fixes RAIDR, ALCAT and PLAZA). Most other numbers come from the FAA's Oakland ILS or LOC Rwy 12 plate.
 - External links use `target="_blank"` with `rel="noopener noreferrer"`.
