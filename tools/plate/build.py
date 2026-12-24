@@ -264,10 +264,10 @@ def pen():
         for q in l.split():
             q=KEY.get(q,q);o+=f'<use href="#h-{q}" x="{x:.0f}"/>';x+=HAND[q]['w']+GAP
         return o,x-GAP
-    def note(t,x,y,r,a,*lines,fs=34,lh=41):
+    def note(t,x,y,r,a,*lines,fs=34,lh=41,edge=1.4):   # edge thickens the pen a little; less of it evens out a note traced bolder
         o=''
         for i,l in enumerate(lines):
-            at=f'class="ink" style="--t:{t+i*.17:.2f}s"'
+            at=f'class="ink" style="--t:{t+i*.17:.2f}s'+(f';stroke-width:{edge}' if edge!=1.4 else '')+'"'
             g,W=ink(l);o+=f'<g transform="translate({-W*K*fs if a=="end" else 0:.0f} {i*lh}) scale({K*fs:.3f})"><g {at}>{g}</g></g>'
         return f'<g transform="translate({x} {y}) rotate({r})">{o}</g>'
     def label(c,l):
@@ -278,14 +278,14 @@ def pen():
     w+=note(.7,-75,350,-2,'end','me')+arrow(.8,'right',(-70,338),(-38,356))
     w+=note(1.5,1160,84,-3,'start','my links')+arrow(1.65,'left',(1152,78),(1124,95))
     W=note(1.65,-75,505,2,'end','summers growing up')+arrow(1.85,'to_maine',(-66,502),(116,508))
-    W+=note(1.85,-75,752,-1,'end','best Bay Area','sunset run spots')+arrow(2.15,'to_mttam',(-64,757),(70,748))+arrow(2.25,'to_tildn',(-168,810),(36,1264))
+    W+=note(1.85,-75,752,-1,'end','best Bay Area','sunset run spots',edge=.25)+arrow(2.15,'to_mttam',(-64,757),(70,748))+arrow(2.25,'to_tildn',(-168,810),(36,1264))
     W+=note(2,1160,800,2,'start','Go Bears')+arrow(2.15,'to_bears',(1150,792),(728,898))
     W+=note(2.15,1160,905,-2,'start','what\u2019s next')+arrow(2.3,'to_bainn',(1150,898),(800,955))
     n=note(0,8,-76,-1.2,'start','This is an approach plate, the chart','pilots use to land in bad weather.',fs=43,lh=47)
     n+=note(.75,670,42,-3,'start','my links',fs=31)+arrow(.95,'right',(742,50),(744,80))   # with the highlighter over the links row, timed in plate.css
     M=note(1.5,486,452,-2,'start','me',fs=40)+arrow(1.6,'up',(474,440),(454,392),-1)
     M+=note(1.65,36,570,-2,'start','summers','growing up',lh=36)
-    M+=note(1.85,12,850,-2,'start','best Bay Area','sunset run spots',fs=28,lh=37)+arrow(2.05,'short',(48,822),(82,784))+arrow(2.15,'long',(14,900),(42,1256))
+    M+=note(1.85,12,850,-2,'start','best Bay Area','sunset run spots',fs=28,lh=37,edge=.6)+arrow(2.05,'short',(48,822),(82,784))+arrow(2.15,'long',(14,900),(42,1256))
     M+=note(1.95,640,862,-2,'start','Go Bears')
     M+=f'<path style="--t:2.05s" pathLength="1" d="{ring("bears",602,873,744,950)}"/>'   # a loose circle around BEARS
     M+=note(2.1,846,950,-2,'start','what\u2019s next',fs=32)+arrow(2.25,'left',(840,943),(801,959))
