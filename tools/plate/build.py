@@ -32,7 +32,7 @@ def wedge(a,b,w=5,k=1):
     c=(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k)
     L=hypot(b[0]-a[0],b[1]-a[1]);nx,ny=-(b[1]-a[1])/L*w,(b[0]-a[0])/L*w
     return f'<path d="M{a[0]+nx:.1f} {a[1]+ny:.1f}L{c[0]+nx*.2:.1f} {c[1]+ny*.2:.1f}L{b[0]+nx*.2:.1f} {b[1]+ny*.2:.1f}L{b[0]-nx*.2:.1f} {b[1]-ny*.2:.1f}L{c[0]-nx*.2:.1f} {c[1]-ny*.2:.1f}L{a[0]-nx:.1f} {a[1]-ny:.1f}z"/>'
-MO=dict(I='..',L='.-..',W='.--',C='-.-.',O='---',A='.-',K='-.-')
+MO=dict(I='..',L='.-..',W='.--',C='-.-.',O='---',A='.-',K='-.-',S='...',U='..-')
 def morse(x,y,s,u):
     o=''
     for ch in s:
@@ -49,11 +49,29 @@ def dst(b,d,p=(37.8719,-122.2585)):
     a2=asin(sin(a)*cos(d)+cos(a)*sin(d)*cos(b));return degrees(a2),degrees(o+atan2(sin(b)*sin(d)*cos(a),cos(d)-sin(a)*sin(a2)))
 THR=(37.7200,-122.2422)
 FX=dict(BAINN=dst(310,3,THR),BEARS=dst(310,6,THR),SIMMS=dst(310,12.1,THR));FX['SNRAF']=dst(332,8.6,FX['SIMMS']);FX['MAINE']=dst(332,12.4,FX['SIMMS'])
-FP={k:px(*v) for k,v in FX.items()};TH=px(*THR);RE=px(37.7015,-122.2143);GG=px(37.8199,-122.4783);OC=px(*dst(318,7.6,(37.8199,-122.4783)))
+FP={k:px(*v) for k,v in FX.items()};TH=px(*THR);RE=px(37.7015,-122.2143);SAU=(37.8553,-122.5228);SV=px(*SAU);OC=px(*dst(320,4.6,SAU))   # MTTAM is on the Sausalito VOR's 303 radial (320 true; VORs here are set to 17E)
 def tri(p,r=9):x,y=p;return f'<path class="sym" d="M{x:.1f} {y-r*1.15:.1f}L{x+r:.1f} {y+r*.6:.1f}H{x-r:.1f}z" fill="#fefefe" stroke="#000" stroke-width="2.4"/>'
-def fix(k,inner,on=False):return tri(FP[k])+inner
+def star(p,r=15):
+    # GPS waypoint, traced from Jeppesen's Stafford, Virginia ILS (KRMN); triangles are fixes a VOR or localizer can find
+    x,y=p;i=r*.235;return '<path class="sym" d="M'+'L'.join(f'{x+a*r:.1f} {y+b*r:.1f}L{x+c*i:.1f} {y+d*i:.1f}' for a,b,c,d in((0,-1,1,-1),(1,0,1,1),(0,1,-1,1),(-1,0,-1,-1)))+'z" fill="#fefefe" stroke="#000" stroke-width="1.8" stroke-linejoin="miter"/>'
+def fix(k,inner):return star(FP[k])+inner
 def arrow(p,an,L=32,h=7.5):return f'<path transform="translate({p[0]:.1f} {p[1]:.1f}) rotate({an:.1f})" d="M0 0L{-L} {h}L{-L*.8:.1f} 0L{-L} {-h}z"/>'
 RW=[((37.730499,-122.222),(37.724815,-122.204709)),((37.728699,-122.225998),(37.722301,-122.206001)),((37.740299,-122.223),(37.731363,-122.219674)),((37.720063,-122.242115),(37.701493,-122.214258))]
+def rose(p,R,w=1):
+    x,y=p;ri=R*.6;d=tz='';e=radians(5)
+    for k in range(12):
+        a=radians(k*30+17);n=R-ri if k%3==0 else R*.175
+        tz+=f'M{x+sin(a-e)*ri:.1f} {y-cos(a-e)*ri:.1f}L{x+sin(a)*(ri+R*.125):.1f} {y-cos(a)*(ri+R*.125):.1f}L{x+sin(a+e)*ri:.1f} {y-cos(a+e)*ri:.1f}z'
+        d+=f'M{x+sin(a)*R:.1f} {y-cos(a)*R:.1f}L{x+sin(a)*(R-n):.1f} {y-cos(a)*(R-n):.1f}'
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{R}" fill="none" stroke="#000" stroke-width="{2.2*w:.1f}"/><path d="{d}" stroke="#000" stroke-width="{1.8*w:.1f}"/><circle cx="{x:.1f}" cy="{y:.1f}" r="{ri:.1f}" fill="none" stroke="#000" stroke-width="{3*w:.1f}"/><path d="{tz}" stroke="#000" stroke-width="{w}"/>'
+def vorbox(x,y,vor,R,name,cls,freq,id_,side='l'):
+    w=196;h=50;e=(x+3,y+25) if side=='l' else (x+w-3,y+25)
+    L=hypot(vor[0]-e[0],vor[1]-e[1]);q=(round(vor[0]-(vor[0]-e[0])/L*(R+1),1),round(vor[1]-(vor[1]-e[1])/L*(R+1),1))
+    n=len(name)*5+12
+    s=wedge(e,q,6,.55)+f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#fefefe" stroke="#000" stroke-width="2.4"/><path d="M{x+w/2-n} {y}h{2*n}" stroke="#fefefe" stroke-width="5"/>'+T(x+w/2,y+6,17,name,a='middle')
+    s+=T(x+20,y+22,14,'D',a='middle')+T(x+20,y+37,14,cls,a='middle')+T(x+38,y+33,25,freq)+T(x+w-12,y+33,25,id_,'','end')
+    for ch,mx in zip(id_,(x+42,x+104,x+w-46)):s+=morse(mx,y+42,ch,2.6)
+    return s
 def planmap():
     import json
     s='<svg class="map" viewBox="0 0 1116 1010" role="img" aria-label="Map of an approach over the San Francisco Bay Area to Oakland Runway 12">'
@@ -64,7 +82,7 @@ def planmap():
         if 8<y<1000:g+=f'M1116 {y:.1f}h-13M0 {y:.1f}h13';t+=T(1099,y+6,17,f'{37+m//60}-{m%60:02d}',a='end')
     for i in range(0,9):
         q=123-i/6;x=(-q+122.72)*KX
-        if 60<x<1040:g+=f'M{x:.1f} 1010v-13M{x:.1f} 0v13';m=round(q*60);t+=T(x,992,17,f'{m//60}-{m%60:02d}',a='middle')
+        if 60<x<1040:g+=f'M{x:.1f} 1010v-13M{x:.1f} 0v13';m=round(q*60);t+=T(x,992,17,f'{m//60}-{m%60:02d}',a='middle') if x>236 else ''   # the alternate missed box covers the first one
     # distance scale: a ruler outside the left border, zero 5 NM up from the bottom
     nm=31.3
     for k in range(1,5):g+=f'M-4 {1010-k*nm:.1f}h-15'
@@ -90,43 +108,46 @@ def planmap():
     LN=hypot(PI[0]-TH[0],PI[1]-TH[1]);u=((TH[0]-PI[0])/LN,(TH[1]-PI[1])/LN);an=degrees(atan2(u[1],u[0]))
     at=lambda d,o:(TH[0]-u[0]*d-u[1]*o,TH[1]-u[1]*d+u[0]*o)   # d back from threshold, o to the pilot's right
     p=lambda q:f'{q[0]:.1f} {q[1]:.1f}'
-    VO=px(37.7259,-122.2240);R=40
-    s+=f'<circle cx="{VO[0]:.1f}" cy="{VO[1]:.1f}" r="{R}" fill="none" stroke="#000" stroke-width="2.2"/>'
-    d=''
-    ri=R*.6;tz=''
-    for k in range(12):
-        a=radians(k*30+13);n=R-ri if k%3==0 else 7
-        e=radians(5);tz+=f'M{VO[0]+sin(a-e)*ri:.1f} {VO[1]-cos(a-e)*ri:.1f}L{VO[0]+sin(a)*(ri+5):.1f} {VO[1]-cos(a)*(ri+5):.1f}L{VO[0]+sin(a+e)*ri:.1f} {VO[1]-cos(a+e)*ri:.1f}z'
-        d+=f'M{VO[0]+sin(a)*R:.1f} {VO[1]-cos(a)*R:.1f}L{VO[0]+sin(a)*(R-n):.1f} {VO[1]-cos(a)*(R-n):.1f}'
-    s+=f'<path d="{d}" stroke="#000" stroke-width="1.8"/><circle cx="{VO[0]:.1f}" cy="{VO[1]:.1f}" r="{ri}" fill="none" stroke="#000" stroke-width="3"/><path d="{tz}" stroke="#000" stroke-width="1"/>'
-    F,N,HW=300,268,27
+    VO=px(37.7259,-122.2240);R=40;s+=rose(VO,R)
+    # tail 14% as wide as the feather is long: real ones are about 10%, but that thin the shading is lost on a phone
+    F,N,HW=300,280,21
     s+=f'<path d="M{p(at(0,0))}L{p(at(F,HW))}L{p(at(N,0))}L{p(at(F,-HW))}z" fill="#fefefe"/>'
     h=''
-    m_=(F-N)/HW   # shading runs parallel to the notched tail edge
-    for k in range(8,N,7):
-        o=k*HW/F/(1-m_*HW/F)
-        if o>.8:h+=f'M{p(at(k,0))}L{p(at(k+m_*o,o))}'
-    s+=f'<path d="{h}" stroke="#000" stroke-width="1.3"/><path d="M{p(at(0,0))}L{p(at(F,HW))}L{p(at(N,0))}L{p(at(F,-HW))}zM{p(at(N,0))}L{p(at(0,0))}" fill="none" stroke="#000" stroke-width="1.8" stroke-linejoin="miter"/>'
+    m_=2.9;mt=(F-N)/HW   # shading leans 19 degrees off the course, as on Jeppesen's LaGuardia ILS or LOC Rwy 4
+    for i in range(1,N//8):
+        k=i*8;o=min(k*HW/F/(1-m_*HW/F),(N-k)/(m_-mt))
+        if o>4:h+=f'M{p(at(k,0))}L{p(at(k+m_*o,o))}'
+    s+=f'<path d="{h}" stroke="#000" stroke-width="1.1"/><path d="M{p(at(0,0))}L{p(at(F,HW))}L{p(at(N,0))}L{p(at(F,-HW))}zM{p(at(N,0))}L{p(at(0,0))}" fill="none" stroke="#000" stroke-width="1.8" stroke-linejoin="miter"/>'
     s+=f'<path d="M{p(S_)}L{p(TU)}" stroke="#000" stroke-width="5"/>'+leg(TU,PI,5,'138\u00b0','',27,g0=0,g1=4,at=.44)
     v=(PI[0]-S_[0],PI[1]-S_[1]);l=hypot(*v);v=(v[0]/l,v[1]/l);a1=degrees(atan2(v[1],v[0]))
     w=lambda b,d,o:(b[0]+v[0]*d-v[1]*o,b[1]+v[1]*d+v[0]*o)
     s+=T(*w(S_,62,-10),18,'3.8','','middle',a1)+T(*w(S_,62,26),20,'2900','','middle',a1)+T(*w(TU,226,-10),18,'8.6','','middle',a1)+T(*w(TU,226,26),20,'2900','','middle',a1)
     s+=f'<path d="M{p(PI)}L{p(TH)}" stroke="#000" stroke-width="8"/>'+arrow(at(20,0),an,34,11)
-    s+=T(*at(268,-41),32,'116\u00b0','fix','middle',an)
-    # missed approach, out through the Golden Gate
-    # right turn off the runway heading that rolls out exactly on the line through the Golden Gate to MTTAM
+    s+=T(*at(268,-37),32,'116\u00b0','fix','middle',an)
+    # missed approach: right turn, direct the Sausalito VOR (which crosses the Golden Gate), then out its 303 radial to MTTAM
     hd=lambda b:(sin(radians(b)),-cos(radians(b)))
-    a0=20;h1,r1,l2,n2=hd(130),hd(220),hd(228),hd(48)
-    A0=(RE[0]+a0*h1[0],RE[1]+a0*h1[1]);k=(r1[0]+l2[0],r1[1]+l2[1])
-    R_=-((A0[0]-GG[0])*n2[0]+(A0[1]-GG[1])*n2[1])/(k[0]*n2[0]+k[1]*n2[1]);E_=(A0[0]+R_*k[0],A0[1]+R_*k[1])
-    s+=f'<path d="M{p(RE)}L{p(A0)}A{R_:.1f} {R_:.1f} 0 1 1 {p(E_)}L{p(GG)}" fill="none" stroke="#000" stroke-width="5" stroke-dasharray="13 6" stroke-linejoin="round"/>'
-    L=hypot(OC[0]-GG[0],OC[1]-GG[1]);v=((OC[0]-GG[0])/L,(OC[1]-GG[1])/L);an2=degrees(atan2(v[1],v[0]))
-    q=lambda d,o=0:(GG[0]+v[0]*d-v[1]*o,GG[1]+v[1]*d+v[0]*o)
-    ln=lambda a,b:f'<path d="M{q(a)[0]:.1f} {q(a)[1]:.1f}L{q(b)[0]:.1f} {q(b)[1]:.1f}" stroke="#000" stroke-width="5" stroke-dasharray="13 6"/>'
-    s+=ln(0,32)+ln(108,L-78)+arrow(q(138),an2,32,8)+arrow(q(-215),an2,32,9)+T(*q(70,-9),27,'305°','fix','middle',an2+180)
-    s+=f'<g transform="translate({OC[0]:.1f} {OC[1]:.1f}) rotate(318)" fill="none" stroke="#000" stroke-width="4"><path d="M0 -14V-62a17 17 0 0 0 -34 0V-6a17 17 0 0 0 26 14" transform="rotate(180)"/><path d="M-34 -48l8 22l-8 -5l-8 5z" transform="rotate(180)" fill="#000" stroke="none"/></g>'
-    s+=T(*q(L-42,43),18,'125\u00b0','','middle',an2+180)+T(*q(L-58,-20),18,'305\u00b0','','middle',an2+180)
-    s+=tri(OC)+T(OC[0]-16,OC[1]+14,26,'MTTAM','fix','end')
+    h1,r1=hd(130),hd(220);A0=(RE[0]+20*h1[0],RE[1]+20*h1[1]);RT=76;RS=22
+    C_=(A0[0]+RT*r1[0],A0[1]+RT*r1[1]);b_=degrees(atan2(SV[0]-C_[0],C_[1]-SV[1]))%360+degrees(asin(RT/hypot(SV[0]-C_[0],SV[1]-C_[1])))
+    E_=(C_[0]+RT*hd(b_-90)[0],C_[1]+RT*hd(b_-90)[1]);f_=hd(b_);k=hypot(SV[0]-E_[0],SV[1]-E_[1])
+    dash='fill="none" stroke="#000" stroke-width="5" stroke-dasharray="13 6"'
+    q=lambda d,o=0:(E_[0]+f_[0]*d-f_[1]*o,E_[1]+f_[1]*d+f_[0]*o)
+    s+=f'<path d="M{p(RE)}L{p(A0)}A{RT} {RT} 0 {int((b_-130)%360>180)} 1 {p(E_)}L{p(q(k-RS))}" {dash} stroke-linejoin="round"/>'+arrow(q(k*.5),b_-90,32,9)
+    v=hd(320);L=hypot(OC[0]-SV[0],OC[1]-SV[1]);q=lambda d,o=0:(SV[0]+v[0]*d-v[1]*o,SV[1]+v[1]*d+v[0]*o)
+    s+=f'<path d="M{p(q(RS))}L{p(q(L-78))}" {dash}/>'+arrow(q(L-84),230,28,8)+rose(SV,RS,.7)
+    s+=T(*q(33,20),21,'303\u00b0','fix','middle',50)
+    s+=f'<g transform="translate({OC[0]:.1f} {OC[1]:.1f}) rotate(320)" fill="none" stroke="#000" stroke-width="4"><path d="M0 -14V-62a17 17 0 0 0 -34 0V-6a17 17 0 0 0 26 14" transform="rotate(180)"/><path d="M-34 -48l8 22l-8 -5l-8 5z" transform="rotate(180)" fill="#000" stroke="none"/></g>'
+    s+=T(*q(L-42,43),18,'123\u00b0','','middle',50)+T(*q(L-52,-20),18,'303\u00b0','','middle',50)
+    s+=tri(OC)+T(OC[0]-16,OC[1]+14,26,'MTTAM','fix','end')+T(OC[0]-16,OC[1]+32,17,'D4.6 SAU',a='end')
+    # alternate missed approach hold at Tilden, in a corner box like the one on Jeppesen's Portland ILS or LOC Rwy 10R (4 JUL 14)
+    # TILDN is 10.3 NM out on the Oakland VOR's 340 radial (the VOR is set to 17E, not 13E), so the hold lies on that radial: in on 340, right turns, out on 160
+    w_,y=236,814
+    s+=f'<path d="M0 {y}H{w_}V1010H0z" fill="#fefefe"/><path d="M0 {y}H{w_}V1010" fill="none" stroke="#000" stroke-width="3"/>'
+    s+=T(w_/2,y+22,16,'ALTERNATE MISSED',a='middle')+T(w_/2,y+40,16,'APCH HOLD',a='middle')
+    x=(-(122+40/60)+122.72)*KX;s+=f'<path d="M{x:.1f} {y}v-13" stroke="#000" stroke-width="2"/>'+T(x,y-18,17,'122-40',a='middle')
+    fx,fy=142,y+84
+    s+=f'<g transform="translate({fx} {fy}) rotate(-3.4)" fill="none" stroke="#000" stroke-width="2.6"><path d="M0 0V88a17 17 0 0 0 34 0V0a17 17 0 0 0 -34 0"/><path d="M34 34l6 -24l-6 4l-6 -4zM0 48l6 24l-6 -4l-6 4z" fill="#000" stroke="none"/></g>'
+    s+=T(fx-9,fy+62,18,'340\u00b0','','middle',-93.4)+T(fx+59,fy+48,18,'160\u00b0','','middle',-93.4)
+    s+=tri((fx,fy))+T(fx-16,fy+4,26,'TILDN','fix','end')+T(fx-16,fy+22,17,'D10.3 OAK',a='end')
     for a,b in RW:
         a,b=px(*a),px(*b);s+=f'<path d="M{p(a)}L{p(b)}" stroke="#000" stroke-width="7"/><path d="M{p(a)}L{p(b)}" stroke="#fefefe" stroke-width="3" stroke-dasharray="none"/>'
     x,y=S_;s+=fix('MAINE',T(x-20,y-16,18,'(IAF)',a='end')+T(x-20,y+9,26,'MAINE','fix','end')+T(x-20,y+28,18,'5000',a='end'))
@@ -135,16 +156,12 @@ def planmap():
         x,y=FP[k];s+=wedge((x+dx-4,y+dy-6),(round(x+4,1),round(y-4,1)),5)+tri(FP[k])+T(x+dx,y+dy,26,k,'fix')+T(x+dx,y+dy+18,17,f'D{d} OAK')
         if k=='SIMMS':s+=T(x+dx,y+dy-25,18,'(IF)')
     bx,by,bw,bh=808,606,296,56
-    s+=wedge((bx+4,by+30),tuple(round(q,1) for q in at(74,-7)),6,.5)
+    s+=wedge((bx+4,by+30),tuple(round(q,1) for q in at(76,-5.5)),6,.5)
     s+=f'<rect x="{bx+2}" y="{by+4}" width="{bw}" height="{bh}" rx="26"/><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="26" fill="#fefefe" stroke="#000" stroke-width="3"/>'
     s+=f'<path d="M{bx+bw/2-22} {by}h44" stroke="#fefefe" stroke-width="5"/>'+T(bx+bw/2,by+6,18,'ILS',a='middle')
     s+=T(bx+20,by+35,28,'116\u00b0','fix')+T(bx+bw/2-3,by+35,28,'111.9','fix','middle')+T(bx+bw-18,by+35,28,'ILWC','fix','end')
     for ch,mx in zip('ILWC',(bx+44,bx+bw/2-42,bx+bw/2+10,bx+bw-78)):s+=morse(mx,by+45,ch,3)
-    x,y,w_,h_=862,716,196,50
-    s+=wedge((x+3,y+25),(round(VO[0]+R+1,1),round(VO[1]+3,1)),6,.55)
-    s+=f'<rect x="{x}" y="{y}" width="{w_}" height="{h_}" rx="6" fill="#fefefe" stroke="#000" stroke-width="2.4"/><path d="M{x+w_/2-47} {y}h94" stroke="#fefefe" stroke-width="5"/>'+T(x+w_/2,y+6,17,'OAKLAND',a='middle')
-    s+=T(x+20,y+22,14,'D',a='middle')+T(x+20,y+37,14,'(H)',a='middle')+T(x+38,y+33,25,'116.8')+T(x+w_-12,y+33,25,'OAK','','end')
-    for ch,mx in zip('OAK',(x+42,x+104,x+w_-46)):s+=morse(mx,y+42,ch,2.6)
+    s+=vorbox(862,716,VO,R,'OAKLAND','(H)','116.8','OAK')+vorbox(30,556,SV,RS,'SAUSALITO','(L)','116.2','SAU','r')
     return s+'</svg>'
 def msa():
     s='<svg viewBox="0 0 194 186" role="img" aria-label="Minimum safe altitudes within 25 miles of the Oakland VOR: 3800 feet west, 5100 feet east"><circle cx="97" cy="76" r="70" fill="none" stroke="#000" stroke-width="2"/>'
@@ -156,7 +173,7 @@ def msa():
         an=degrees(atan2(dy,dx));an=an if -90<an<=90 else an-180
         x,y=97+dx*44,76+dy*44
         s+=f'<g transform="translate({x:.1f} {y:.1f}) rotate({an:.1f})"><rect x="-17" y="-8" width="34" height="16" fill="#fefefe"/><text y="6" font-size="15.5" text-anchor="middle">{c}</text></g>'
-    return s+T(60,83,19,'3800\u2032',a='middle')+T(134,83,19,'5100\u2032',a='middle')+T(97,176,19,'MSA OAK VOR',a='middle')+'</svg>'
+    return s+T(60,83,19,'3800',a='middle')+T(134,83,19,'5100',a='middle')+T(97,176,19,'MSA OAK VOR',a='middle')+'</svg>'
 def profile():
     # drawn after Jeppesen's LaGuardia ILS or LOC Rwy 4 side view
     A,B,C,X=120,400,640,880;ya,yb,yg=90,132,246
@@ -210,6 +227,8 @@ def mins():
     s+=m((I+L)/2,42,B('ILS',18))+m((L+C)/2,42,B('LOC (GS out)',18))
     s+=m((I+L)/2,70,b('DA(H) ',17)+B('209\u2032',28)+b('(200\u2032)',20))+m((L+C)/2,70,b('MDA(H) ',17)+B('460\u2032',28)+b('(451\u2032)',20))
     for x,t in((105,'FULL'),(255,'RAIL/ALS out'),(612,'RAIL/ALS out')):s+=m(x,102,b(t,18))
+    # white C in a black diamond: the approach uses the FAA's newer, larger circling areas
+    s+=f'<path d="M{(C+K)/2} 22l24.5 24.5l-24.5 24.5l-24.5 -24.5z"/><text x="{(C+K)/2-.5}" y="55.5" font-size="26" font-weight="700" fill="#fefefe" text-anchor="middle">C</text>'
     s+=m((C+K)/2,86,b('Max',17))+m((C+K)/2,103,b('Kts',17))+m(930,116,b('MDA(H)',17))
     for y,c,v in((k,'A',90),(a_,'B',120),(b_,'C',140),(c_,'D',165)):s+=m(I/2,y+26,b(c,20))+m((C+K)/2,y+26,b(v,18))
     rv=lambda x,y,r,t:m(x,y-4,b('RVR ',16)+b(r,26))+m(x,y+22,b('or ',16)+t)

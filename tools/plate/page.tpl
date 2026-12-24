@@ -20,7 +20,7 @@
         try { if (sessionStorage.getItem('night') === 'true') document.documentElement.classList.add('night'); } catch {}
     </script>
     <link rel="icon" href="files/paper-airplane.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/plate.css?v=6">
+    <link rel="stylesheet" href="css/plate.css?v=7">
 </head>
 
 <body>
@@ -60,10 +60,11 @@
                             <div class="cell elev"><p>Apt Elev&ensp;9′</p><p>TDZE&ensp;9′</p></div>
                         </div>
                         <div class="missed">
-                            <p><b>MISSED APCH:</b> Climbing RIGHT turn to 5000′ on course 305° via the Golden Gate to MTTAM and hold until the end of civil twilight.</p>
+                            <p><b>MISSED APCH:</b> Climbing RIGHT turn to 5000′ direct SAU VOR, then on <span style="white-space: nowrap">R-303</span> to MTTAM/D4.6 and hold until end of civil twilight.</p>
                         </div>
                         <div class="notes" role="group" aria-label="Notes">
                             <ul><li>Alt Set: INCHES</li><li>Trans level: FL 180</li><li>Trans alt: 18000′</li></ul>
+                            <p>DME required. From MAINE: RNAV 1-GPS required.</p>
                             <ol><li>1. Private pilot, instrument rated.</li> <li>2. Operations Research and Public Policy at UC Berkeley.</li> <li>3. Incoming consultant at Bain &amp; Company.</li> <li>4. Ultimate, trumpet, orienteering.</li></ol>
                         </div>
                     </div>
@@ -74,6 +75,7 @@
                     {{PLANW}}
                     <button class="morse" type="button" style="left: 72.4%; top: 60%; width: 26.5%; height: 5.54%" data-ident="ILWC" aria-label="Play the ILWC Morse code"></button>
                     <button class="morse" type="button" style="left: 77.24%; top: 70.89%; width: 17.56%; height: 4.95%" data-ident="OAK" aria-label="Play the OAK Morse code"></button>
+                    <button class="morse" type="button" style="left: 2.69%; top: 55.05%; width: 17.56%; height: 4.95%" data-ident="SAU" aria-label="Play the SAU Morse code"></button>
                 </section>
 
                 <section class="profile" aria-label="Profile view: how I got here">
@@ -97,7 +99,7 @@
                     <div></div>
                     <div class="lights"><svg viewBox="0 0 448 415"><text x="155" y="68" font-size="70" text-anchor="middle">MALSR</text><path d="M105 82h100v40h-100z"/><path d="M141 138h28M141 169h28M141 201h28M141 233h28M141 265h28M141 298h28M141 330h28M105 265h28M177 265h28" stroke="#000" stroke-width="9"/><path d="M150 363h10M150 397h10" stroke="#000" stroke-width="10"/><text x="232" y="216" font-size="70">PAPI</text></svg></div>
                     <div><span class="big">5000′</span><svg class="turn" viewBox="0 0 60 44"><path d="M10 42V24q0 -10 10 -10H36" fill="none" stroke="#000" stroke-width="5"/><path d="M56 14L34 4L39 14L34 24z"/></svg><span class="sm rt">RT</span></div>
-                    <div class="on"><svg class="split" aria-hidden="true"><line x1=".1em" x2=".1em" y1="0" y2="100%" stroke="#000" stroke-width=".2em" stroke-dasharray=".6em .45em"/></svg><i>on</i><span class="big">305°</span><span class="sm">course</span></div>
+                    <div class="on"><svg class="split" aria-hidden="true"><line x1=".1em" x2=".1em" y1="0" y2="100%" stroke="#000" stroke-width=".2em" stroke-dasharray=".6em .45em"/></svg><i>on</i><span class="sm">SAU</span><span class="big">116.2</span><span class="big">R-303</span></div>
                     <div><span class="big" style="font-size: 2.5em">MTTAM</span></div>
                 </section>
 
@@ -106,7 +108,7 @@
             </main>
 
             <footer class="foot">
-                <p>CHANGES: Night mode and ident.</p>
+                <p>CHANGES: Missed approach, notes, minimums.</p>
                 <p>© LUCAVINESS, 2026. NOT FOR NAVIGATION.</p>
             </footer>
         </div>
@@ -126,8 +128,8 @@
             if (document.startViewTransition && !still) document.startViewTransition(flip); else flip();
         });
 
-        // The ILS and OAK boxes play their Morse code, at the 1020 Hz tone real stations use. Tap again to stop.
-        const MORSE = { I: '..', L: '.-..', W: '.--', C: '-.-.', O: '---', A: '.-', K: '-.-' };
+        // The ILS, OAK and SAU boxes play their Morse code, at the 1020 Hz tone real stations use. Tap again to stop.
+        const MORSE = { I: '..', L: '.-..', W: '.--', C: '-.-.', O: '---', A: '.-', K: '-.-', S: '...', U: '..-' };
         const DOT = 0.12;
         let audio, playing;
         const stop = () => { if (playing) { playing.tone.onended = null; playing.tone.stop(); playing = null; } };
