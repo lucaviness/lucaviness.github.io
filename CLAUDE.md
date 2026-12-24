@@ -9,46 +9,39 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a static personal website for lucaviness.com, hosted on GitHub Pages. The site is a simple, clean portfolio/blog featuring:
-- A personal introduction and bio
-- Flying/aviation section
-- Essay pages (currently one essay: "Re: Summer 2025")
+The personal website of Luca Caviness, at lucaviness.com, hosted on GitHub Pages. It is one static page: a Jeppesen-style approach plate (ILS or LOC Rwy 12 over the San Francisco Bay Area) with Luca as the airport, LWC. The links row and the numbered notes say who Luca is; everything else should look like a real plate.
 
-## Architecture
+## Files
 
-### Core Structure
-- **index.html**: Main landing page with header, newsletter section, flying section, and footer
-- **essay.html**: Template for essay posts with back navigation
-- **css/style.css**: Main stylesheet with CSS variables and mobile-responsive design
-- **css/essay.css**: Additional styles for essay pages
+- **index.html**: the page. It is generated, so don't edit it by hand; the next build would overwrite the change.
+- **tools/plate/page.tpl**: the page's text: heading, date, links, briefing strip, notes, speed table and missed approach boxes
+- **tools/plate/build.py**: draws the MSA circle, map, side view and minimums, and writes `index.html`
+- **tools/plate/terrain.py**, **labels.py**: redraw the hills and water (`files/bay-terrain.svg`) and place the elevation labels. Rarely needed; see the top of each file.
+- **tools/make-preview.sh**: makes `files/preview.png`, the link preview
+- **css/plate.css**: the page's styles, edited directly
+- **css/style.css**: the old home page's styles, no longer used
 
-### Design System
-- All text uses uniform 1rem font size (including headings)
-- Bold/heading text uses #000000, body text uses #6a6a6a
-- CSS variables defined in :root for colors, spacing, typography, and layout
-- Mobile-first responsive design with breakpoints at 768px and 480px
-- **Always use sharp corners (border-radius: 0)** — no rounded corners anywhere on the site
+## Making a Change
 
-## Development Workflow
+1. Edit `page.tpl`, `build.py` or `plate.css`.
+2. Run `python3 tools/plate/build.py`.
+3. **If `css/plate.css` changed, raise the version number** in `css/plate.css?v=N` in `page.tpl` and build again. Cloudflare caches the stylesheet for 4 hours, so without this visitors keep getting the old one.
+4. **If the top of the plate changed, remake the link preview** (heading, date, links row, briefing strip, notes, or the top of the map): run `bash tools/make-preview.sh`, look at `files/preview.png`, and commit it with the change. It is the picture people see when lucaviness.com is texted or posted.
+5. Look at it with `python3 -m http.server 8000`, on both a desktop and a phone size.
 
-### Local Development
-Since this is a static site, simply:
-1. Open index.html or essay.html directly in a browser, or
-2. Run a local server: `python3 -m http.server 8000` or `npx serve`
+## Design Rules
 
-### Deployment
-The site is hosted on GitHub Pages:
-- Push changes to the main branch to deploy
-- The CNAME file ensures the custom domain (lucaviness.com) routes correctly
-- No build process required - all files are served directly
+- **It should be a beautiful, accurate approach plate.** Check details against real Jeppesen plates before adding or changing them.
+- The plate keeps the same proportions on every screen and never reflows. On phones the whole plate fits the screen without scrolling, and people pinch to zoom. On a computer about three quarters shows at first and the rest scrolls.
+- The page is static, not interactive.
+- **Always use sharp corners (border-radius: 0).** The only exceptions are shapes that are rounded on real plates: the 11-1 oval, the ILS bubble and the VOR box.
+- The water stays pale blue with an outline. Jeppesen's lavender was tried and turned down.
+- Keep the wording plain. The links row is small and low-key.
+- Invented on purpose: SNRAF, BAINN and its 900′, MTTAM, the missed approach, and the names MAINE, SIMMS and BEARS (at the real fixes RAIDR, ALCAT and PLAZA). Most other numbers come from the FAA's Oakland ILS or LOC Rwy 12 plate.
+- External links use `target="_blank"` with `rel="noopener noreferrer"`.
 
-### Git Workflow
-- Main branch: production (auto-deploys to GitHub Pages)
-- Develop branch: current working branch for staging changes
-- Recent commits show iterative design refinements (fonts, spacing, newsletter integration)
+## Publishing
 
-## Important Notes
-
-- No package.json or build tools - this is pure HTML/CSS
-- Static assets are in the files/ directory (favicon, images)
-- All external links use target="_blank" with rel="noopener noreferrer" for security
+- Pushing to `main` publishes the site. Work on a branch and merge it with a pull request.
+- `CNAME` keeps the site at www.lucaviness.com; leave it alone.
+- Nothing is built on the server: commit the generated `index.html` along with its sources.

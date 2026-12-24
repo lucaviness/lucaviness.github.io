@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Luca Caviness, drawn as an approach plate.">
+    <title>Luca Caviness</title>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.lucaviness.com/">
+    <meta property="og:title" content="Luca Caviness">
+    <meta property="og:description" content="Luca Caviness, drawn as an approach plate.">
+    <meta property="og:image" content="https://www.lucaviness.com/files/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The top of an approach plate for Luca Caviness, over the San Francisco Bay Area">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="files/paper-airplane.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/plate.css?v=2">
+</head>
+
+<body>
+    <div class="plate">
+        <div class="sheet">
+            <header class="heading">
+                <div>
+                    <p class="ident">LUCA/LWC</p>
+                    <p class="place">BAY AREA, CALIF</p>
+                </div>
+                <div class="brand">
+                    <p class="word"><svg viewBox="0 0 80 44" aria-hidden="true"><path d="M0 26L80 0L50 24z"/><path d="M0 26L50 24L44 44z" fill="#8a8a8a"/><path d="M0 26L53 25L72 36z"/></svg>LUCAVINESS</p>
+                    <p class="index">23 DEC 26 <b>11-1</b></p>
+                </div>
+                <div class="right">
+                    <h1>LUCA CAVINESS</h1>
+                    <p class="proc">ILS or LOC Rwy 12</p>
+                </div>
+            </header>
+
+            <main class="frame">
+                <p class="side strip" style="top: 9em" aria-hidden="true"><span>BRIEFING STRIP</span></p>
+                <nav class="comms" aria-label="Contact">
+                    <div class="cell"><a class="v" href="https://lucandjeremi.substack.com" target="_blank" rel="noopener noreferrer">Newsletter</a></div>
+                    <div class="cell"><a class="v" href="https://x.com/lucaviness" target="_blank" rel="noopener noreferrer">Twitter</a></div>
+                    <div class="cell"><a class="v" href="https://www.linkedin.com/in/lucaviness/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+                    <div class="cell"><a class="v" href="mailto:lucacaviness@gmail.com">Email</a></div>
+                </nav>
+
+                <section class="brief" aria-label="Briefing">
+                    <div>
+                        <div class="facts">
+                            <div class="cell"><span class="k">LOC</span><span class="k">ILWC</span><span class="v">111.9</span></div>
+                            <div class="cell"><span class="k">Final</span><span class="k">Apch Crs</span><span class="v">116°</span></div>
+                            <div class="cell"><span class="k">GS</span><span class="k"><b>BEARS</b></span><span class="v">1800′<small>(1791′)</small></span></div>
+                            <div class="cell"><span class="k">ILS</span><span class="k">DA(H)</span><span class="v">209′<small>(200′)</small></span></div>
+                            <div class="cell elev"><p>Apt Elev&ensp;9′</p><p>TDZE&ensp;9′</p></div>
+                        </div>
+                        <div class="missed">
+                            <p><b>MISSED APCH:</b> Climbing RIGHT turn to 5000′ on course 305° via the Golden Gate to MTTAM and hold until sunset.</p>
+                        </div>
+                        <div class="notes" role="group" aria-label="Notes">
+                            <ul><li>Alt Set: INCHES</li><li>Trans level: FL 180</li><li>Trans alt: 18000′</li></ul>
+                            <ol><li>1. Private pilot, instrument rated.</li> <li>2. Operations Research and Public Policy at UC Berkeley.</li> <li>3. Incoming consultant at Bain &amp; Company.</li> <li>4. Ultimate, trumpet, orienteering.</li></ol>
+                        </div>
+                    </div>
+                    <div class="msa">{{MSA}}</div>
+                </section>
+
+                <section class="plan" aria-label="Plan view">
+                    {{PLANW}}
+                </section>
+
+                <section class="profile" aria-label="Profile view: how I got here">
+                    {{PROFILE}}
+                    <ol class="fixes">
+                        <li style="--i:0"><b>MAINE</b><span>Maine</span></li>
+                        <li style="--i:1"><b>SNRAF</b><span>San Rafael</span></li>
+                        <li style="--i:2"><b>SIMMS</b><span>Flight sims in middle school</span></li>
+                        <li style="--i:3"><b>BEARS</b><span>UC Berkeley, OR and policy</span></li>
+                        <li style="--i:4"><b>BAINN</b><span>Bain &amp; Company</span></li>
+                    </ol>
+                </section>
+
+                <section class="conv" aria-hidden="true">
+                    <table>
+                        <tr><th>Gnd speed-Kts</th><td>70</td><td>90</td><td>100</td><td>120</td><td>140</td><td>160</td></tr>
+                        <tr><th>GS <span>2.75°</span></th><td>340</td><td>438</td><td>486</td><td>584</td><td>681</td><td>778</td></tr>
+                        <tr><th class="map-at"><i>MAP at D0.9 OAK or</i></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><th class="map-at"><i>BEARS to MAP</i> <span>6.0</span></th><td>5:09</td><td>4:00</td><td>3:36</td><td>3:00</td><td>2:34</td><td>2:15</td></tr>
+                    </table>
+                    <div></div>
+                    <div class="lights"><svg viewBox="0 0 448 415"><text x="155" y="68" font-size="70" text-anchor="middle">MALSR</text><path d="M105 82h100v40h-100z"/><path d="M141 138h28M141 169h28M141 201h28M141 233h28M141 265h28M141 298h28M141 330h28M105 265h28M177 265h28" stroke="#000" stroke-width="9"/><path d="M150 363h10M150 397h10" stroke="#000" stroke-width="10"/><text x="232" y="216" font-size="70">PAPI</text></svg></div>
+                    <div><span class="big">5000′</span><svg class="turn" viewBox="0 0 60 44"><path d="M10 42V24q0 -10 10 -10H36" fill="none" stroke="#000" stroke-width="5"/><path d="M56 14L34 4L39 14L34 24z"/></svg><span class="sm rt">RT</span></div>
+                    <div class="on"><i>on</i><span class="big">305°</span><span class="sm">course</span></div>
+                    <div><span class="big" style="font-size: 2.5em">MTTAM</span></div>
+                </section>
+
+                <p class="side" style="bottom: -.4em"><span>TERPS AMEND 1&emsp;10 OCT 2026</span></p>
+                <section class="mins" aria-label="Landing minimums">{{MINS}}</section>
+            </main>
+
+            <footer class="foot">
+                <p>CHANGES: Initial chart.</p>
+                <p>© LUCAVINESS, 2026. NOT FOR NAVIGATION.</p>
+            </footer>
+        </div>
+    </div>
+</body>
+
+</html>
