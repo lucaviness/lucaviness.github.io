@@ -60,7 +60,7 @@
                             <div class="cell elev"><p>Apt Elev&ensp;9′</p><p>TDZE&ensp;9′</p></div>
                         </div>
                         <div class="missed">
-                            <p><b>MISSED APCH:</b> Climbing RIGHT turn to 5000′ on course 305° via the Golden Gate to MTTAM and hold until sunset.</p>
+                            <p><b>MISSED APCH:</b> Climbing RIGHT turn to 5000′ on course 305° via the Golden Gate to MTTAM and hold until the end of civil twilight.</p>
                         </div>
                         <div class="notes" role="group" aria-label="Notes">
                             <ul><li>Alt Set: INCHES</li><li>Trans level: FL 180</li><li>Trans alt: 18000′</li></ul>
