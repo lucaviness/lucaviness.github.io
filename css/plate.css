@@ -12,7 +12,8 @@
   --link: #24508f;
   --grey: #747474;
   --thick: .4em;
-  --thin: .2em;
+  /* Never under .7px: Safari on iPhones rounds thinner lines down to one screen pixel, and some then vanish */
+  --thin: max(.2em, .7px);
 }
 
 /* Night chart: tap the paper airplane. The drawings carry their own black and white, so those are swapped here too. Screen only: it always prints as the paper chart. */
@@ -105,7 +106,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .msa { border-left: var(--thin) solid; display: flex; }
 .msa svg { width: 100%; height: auto; margin: auto; display: block; }
 .notes { border-top: var(--thin) solid; }
-.notes ul { list-style: none; display: flex; justify-content: space-between; border-bottom: .1em solid; }
+.notes ul { list-style: none; display: flex; justify-content: space-between; border-bottom: max(.1em, .7px) solid; }
 .notes ul, .notes ol { font-size: 2em; line-height: 1.12; padding: .16em .4em .12em; }
 .notes ol { list-style: none; }
 .notes ol li { display: inline-block; }
@@ -131,9 +132,9 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 /* Conversion table and icons */
 .conv { display: grid; grid-template-columns: 56em 1fr 13em 11.5em 11.5em 12em; border-bottom: var(--thick) solid; }
-.conv table { border-collapse: collapse; font-size: 2em; width: 100%; }
+.conv table { border-collapse: separate; border-spacing: 0; font-size: 2em; width: 100%; }
 .conv th { font-weight: 400; text-align: left; }
-.conv th, .conv td { border: solid; border-width: 0 var(--line, .1em) var(--line, .1em) 0; padding: .1em .2em 0; height: 1.22em; line-height: 1; }
+.conv th, .conv td { border: solid; border-width: 0 max(.1em, .7px) max(.1em, .7px) 0; padding: .1em .2em 0; height: 1.22em; line-height: 1; }
 .conv td { text-align: center; width: 2.94em; }
 .conv tr:last-child > * { border-bottom: 0; }
 .conv th span { float: right; }
@@ -141,8 +142,10 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .conv .map-at i { font-style: normal; font-size: .88em; }
 .conv > div { border-left: var(--thin) solid; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .conv > div:first-of-type { border-left: var(--thick) solid; }
-.conv > .on { position: relative; border-left: .2em dashed; }
-.conv .on i { position: absolute; left: 0; top: 50%; transform: translate(-50%, -50%); background: var(--paper); font-style: normal; font-size: 1.7em; line-height: 1; padding: .1em 0; }
+.conv > .on { position: relative; border-left: 0; padding-left: .2em; }
+/* Drawn, because Safari on iPhones drops thin dashed borders */
+.conv .on .split { position: absolute; left: 0; top: 0; width: .2em; height: 100%; overflow: visible; }
+.conv .on i { position: absolute; left: .1em; top: 50%; transform: translate(-50%, -50%); background: var(--paper); font-style: normal; font-size: 1.7em; line-height: 1; padding: .1em 0; }
 .conv svg { height: 8.6em; width: auto; }
 .conv .lights svg { height: 9.4em; }
 .conv text { font-family: 'Jepp Sans Plate', sans-serif; }
