@@ -200,7 +200,7 @@ def profile():
     s+=f'<g transform="translate({tr(q(60))}) rotate({an:.1f})"><rect x="-36" y="-11" width="72" height="22" fill="#fefefe"/><text y="9.5" font-size="27" text-anchor="middle"{W}>116\u00b0</text></g>'
     # Maltese cross at the FAF
     s+=f'<circle cx="{B}" cy="{yb}" r="11.5" fill="#fefefe"/><g transform="translate({B} {yb})">'+''.join(f'<path d="M0 0L-4.6 -9.2Q0 -7 4.6 -9.2z" transform="rotate({k})"/>' for k in(45,135,225,315))+'</g>'
-    s+=T(A-9,ya+6,24,'2900\u2032',a='end')+T((D+B)/2-4,yb-9,25,'1800\u2032',a='middle',e=W)+T(C-24,213,21,'900\u2032',a='end')
+    s+=T(A-9,ya+6,24,'2900\u2032',a='end')+T((D+B)/2-9,yb-9,25,'1800\u2032',a='middle',e=W)+T((D+B)/2-9,yb-32.5,18,'MANDATORY',a='middle')+T(C-24,213,21,'900\u2032',a='end')
     # missed approach arrows (traced from a Jeppesen plate) and the missed approach point
     SW='M-8 -19Q38 -6 60 -29L35 -40L248 -152L85 10L74 -3Q42 24 -8 18z'
     s+=f'<path d="{SW}" transform="translate({tr(q(410))}) scale(.13)"/>'
