@@ -5,6 +5,7 @@
 page.tpl holds the text of the page: heading, links, briefing strip, notes, speed table.
 This file draws the MSA circle, map, side view and minimums. Needs only Python 3.
 """
+import json
 from math import *
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
@@ -238,12 +239,67 @@ def mins():
         s+=m((K+X)/2,y,b(f'{v}\u2032',27)+b(f'({h}\u2032)',19)+b(' -',25)+t)
     return s+'</svg>'
 
+def pen():
+    # the handwritten notes that "what is this?" shows: in the margins on wide screens, in the map's open spots on phones
+    # t is when each starts, in seconds: the note by the name, then the circle (timed in plate.css), then the rest
+    # the arrows and circles are Luca's too, traced into pen.json by hand.py
+    PENS=json.loads((HERE/'pen.json').read_text())
+    def curve(p):   # a smooth line through the middle of each pair of points
+        m=[((a[0]+b[0])/2,(a[1]+b[1])/2) for a,b in zip(p,p[1:])]
+        return f'M{p[0][0]:.1f} {p[0][1]:.1f}L{m[0][0]:.1f} {m[0][1]:.1f}'+''.join(f'Q{a[0]:.1f} {a[1]:.1f} {b[0]:.1f} {b[1]:.1f}' for a,b in zip(p[1:],m[1:]))+f'L{p[-1][0]:.1f} {p[-1][1]:.1f}'
+    def arrow(t,k,a,b,flip=1):   # arrow k, turned and sized to run from a to b; flip=-1 bends it the other way
+        line,head=PENS[k];s=complex(*line[0]);e=complex(*line[-1]);a=complex(*a);b=complex(*b)
+        def put(q):
+            z=(complex(*q)-s)/(e-s);z=a+complex(z.real,z.imag*flip)*(b-a);return z.real,z.imag
+        return f'<path style="--t:{t}s" pathLength="1" d="{curve([put(q) for q in line])}{curve([put(q) for q in head])}"/>'
+    def ring(k,x0,y0,x1,y1,tilt=0,full=1):   # circle k, stretched to fill a box; tilt levels it, and full below 1 squares it up
+        p=PENS[k][0];X=[q[0] for q in p];p=[(x,y-tilt*(x-X[0])) for x,y in p];Y=[q[1] for q in p]
+        f=lambda v,L:(lambda u:copysign(abs(u)**full,u))((v-(min(L)+max(L))/2)/((max(L)-min(L))/2))
+        return curve([((x0+x1)/2+f(x,X)*(x1-x0)/2,(y0+y1)/2+f(y,Y)*(y1-y0)/2) for x,y in p])
+    # Luca's own writing, traced word by word into hand.json by hand.py
+    HAND=json.loads((HERE/'hand.json').read_text());K=.64/34;GAP=24
+    KEY={'is':'is_','in':'in_','plate,':'plate','weather.':'weather','this?':'this','what\u2019s':'whats'}
+    def ink(l):   # one line of writing as (shapes, width), in photo units
+        x=0;o=''
+        for q in l.split():
+            q=KEY.get(q,q);o+=f'<use href="#h-{q}" x="{x:.0f}"/>';x+=HAND[q]['w']+GAP
+        return o,x-GAP
+    def note(t,x,y,r,a,*lines,fs=34,lh=41):
+        o=''
+        for i,l in enumerate(lines):
+            at=f'class="ink" style="--t:{t+i*.17:.2f}s"'
+            g,W=ink(l);o+=f'<g transform="translate({-W*K*fs if a=="end" else 0:.0f} {i*lh}) scale({K*fs:.3f})"><g {at}>{g}</g></g>'
+        return f'<g transform="translate({x} {y}) rotate({r})">{o}</g>'
+    def label(c,l):
+        g,W=ink(l);return f'<svg class="{c}" viewBox="-4 -52 {W+8:.0f} 76" style="width:{(W+8)*K:.2f}em" aria-hidden="true">{g}</svg>'
+    ask=label('q','what is this?')+label('h','hide')
+    defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+''.join(f'<path id="h-{k}" d="{v["d"]}"/>' for k,v in HAND.items())+'</defs></svg>'
+    w=note(0,-60,20,-3,'end','This is an approach plate,','the chart pilots use to','land in bad weather.')+arrow(.65,'to_luca',(-46,90),(-8,36))
+    w+=note(.7,-75,350,-2,'end','me')+arrow(.8,'right',(-70,338),(-38,356))
+    w+=note(1.5,1160,84,-3,'start','my links')+arrow(1.65,'left',(1152,78),(1124,95))
+    W=note(1.65,-75,505,2,'end','summers growing up')+arrow(1.85,'to_maine',(-66,502),(116,508))
+    W+=note(1.85,-75,752,-1,'end','best Bay Area','sunset run spots')+arrow(2.15,'to_mttam',(-64,757),(70,748))+arrow(2.25,'to_tildn',(-168,810),(36,1264))
+    W+=note(2,1160,800,2,'start','Go Bears')+arrow(2.15,'to_bears',(1150,792),(728,898))
+    W+=note(2.15,1160,905,-2,'start','what\u2019s next')+arrow(2.3,'to_bainn',(1150,898),(800,955))
+    n=note(0,8,-76,-1.2,'start','This is an approach plate, the chart','pilots use to land in bad weather.',fs=43,lh=47)
+    n+=note(.75,670,42,-3,'start','my links',fs=31)+arrow(.95,'right',(742,50),(744,80))   # with the highlighter over the links row, timed in plate.css
+    M=note(1.5,486,452,-2,'start','me',fs=40)+arrow(1.6,'up',(474,440),(454,392),-1)
+    M+=note(1.65,36,570,-2,'start','summers','growing up',lh=36)
+    M+=note(1.85,12,850,-2,'start','best Bay Area','sunset run spots',fs=28,lh=37)+arrow(2.05,'short',(48,822),(82,784))+arrow(2.15,'long',(14,900),(42,1256))
+    M+=note(1.95,640,862,-2,'start','Go Bears')
+    M+=f'<path style="--t:2.05s" pathLength="1" d="{ring("bears",602,873,744,950)}"/>'   # a loose circle around BEARS
+    M+=note(2.1,846,950,-2,'start','what\u2019s next',fs=32)+arrow(2.25,'left',(840,943),(801,959))
+    # W and M sit on the map itself, so they stay on their fixes when the rows above it change height; their y is still counted from the top of the plate
+    svg=lambda c,x,box='0 0 1116 100':f'<svg class="pen {c}" viewBox="{box}">{x}</svg>'
+    loop=f'<path d="{ring("notes",-3,-6,102.6,113,.055,.45)}"/>'   # in percent of the notes
+    return loop,ask,defs+svg('wide',w)+svg('narrow',n),svg('wide',W,'2 392 1112 1006')+svg('narrow',M,'3 380 1110 1004')
+
 # the night map is the day map with its colors swapped: 500, 1000, 2000, 3000 and 4000 ft, contour lines, water, shoreline
 NIGHT={'#f9e9e0':'#2b1d16','#f3d8ca':'#40291d','#eac2ae':'#5c3a28','#dfa991':'#754b34','#d2917a':'#8a5a40','#c5775a':'#8c5840','#d6effb':'#10273d','#6f93ab':'#3f6c8c'}
 m=(ROOT/'files/bay-terrain.svg').read_text()
 for a,b in NIGHT.items():m=m.replace(a,b)
 (ROOT/'files/bay-terrain-night.svg').write_text(m)
-t=(HERE/'page.tpl').read_text()
-for k,v in dict(MSA=msa(),PLANW=planmap(),PROFILE=profile(),MINS=mins()).items():t=t.replace('{{'+k+'}}',v)
+t=(HERE/'page.tpl').read_text();LOOP,ASK,PEN,MAPPEN=pen()
+for k,v in dict(MSA=msa(),PLANW=planmap(),PROFILE=profile(),MINS=mins(),LOOP=LOOP,ASK=ASK,PEN=PEN,MAPPEN=MAPPEN).items():t=t.replace('{{'+k+'}}',v)
 assert '{{' not in t
 (ROOT/'index.html').write_text(t);print('Wrote index.html')

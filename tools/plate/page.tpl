@@ -20,12 +20,14 @@
         try { if (sessionStorage.getItem('night') === 'true') document.documentElement.classList.add('night'); } catch {}
     </script>
     <link rel="icon" href="files/paper-airplane.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/plate.css?v=7">
+    <link rel="stylesheet" href="css/plate.css?v=8">
 </head>
 
 <body>
     <div class="plate">
         <div class="sheet">
+            <button class="ask" type="button" aria-expanded="false" aria-label="what is this?">{{ASK}}</button>
+            {{PEN}}
             <header class="heading">
                 <div>
                     <p class="ident">LUCA/LWC</p>
@@ -44,6 +46,7 @@
             <main class="frame">
                 <p class="side strip" style="top: 9em" aria-hidden="true"><span>BRIEFING STRIP</span></p>
                 <nav class="comms" aria-label="Contact">
+                    <svg class="pen narrow mark" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M.9 21C14 13 31 17 48 13C66 9 83 15 98.7 10L99.4 34L98.9 58L99.2 83C82 88 64 83 47 88C30 91 15 86 1.3 91L.7 66L1.2 44Z"/></svg>
                     <div class="cell"><a class="v" href="https://lucandjeremi.substack.com" target="_blank" rel="noopener noreferrer">Newsletter</a></div>
                     <div class="cell"><a class="v" href="https://x.com/lucaviness" target="_blank" rel="noopener noreferrer">Twitter</a></div>
                     <div class="cell"><a class="v" href="https://www.linkedin.com/in/lucaviness/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
@@ -65,7 +68,7 @@
                         <div class="notes" role="group" aria-label="Notes">
                             <ul><li>Alt Set: INCHES</li><li>Trans level: FL 180</li><li>Trans alt: 18000′</li></ul>
                             <p>DME required. From MAINE: RNAV 1-GPS required.</p>
-                            <ol><li>1. Private pilot, instrument rated.</li> <li>2. Operations Research and Public Policy at UC Berkeley.</li> <li>3. Incoming consultant at Bain &amp; Company.</li> <li>4. Ultimate, trumpet, orienteering.</li></ol>
+                            <ol><svg class="pen loop" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{{LOOP}}</svg><li>1. Private pilot, instrument rated.</li> <li>2. Operations Research and Public Policy at UC Berkeley.</li> <li>3. Incoming consultant at Bain &amp; Company.</li> <li>4. Ultimate, trumpet, orienteering.</li></ol>
                         </div>
                     </div>
                     <div class="msa">{{MSA}}</div>
@@ -73,6 +76,7 @@
 
                 <section class="plan" aria-label="Plan view">
                     {{PLANW}}
+                    {{MAPPEN}}
                     <button class="morse" type="button" style="left: 72.4%; top: 60%; width: 26.5%; height: 5.54%" data-ident="ILWC" aria-label="Play the ILWC Morse code"></button>
                     <button class="morse" type="button" style="left: 77.24%; top: 70.89%; width: 17.56%; height: 4.95%" data-ident="OAK" aria-label="Play the OAK Morse code"></button>
                     <button class="morse" type="button" style="left: 2.69%; top: 55.05%; width: 17.56%; height: 4.95%" data-ident="SAU" aria-label="Play the SAU Morse code"></button>
@@ -126,6 +130,14 @@
             };
             const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (document.startViewTransition && !still) document.startViewTransition(flip); else flip();
+        });
+
+        // "what is this?" shows and hides the handwritten notes
+        const ask = document.querySelector('.ask');
+        ask.addEventListener('click', () => {
+            const open = root.classList.toggle('explained');
+            ask.setAttribute('aria-expanded', open);
+            ask.ariaLabel = open ? 'hide' : 'what is this?';
         });
 
         // The ILS, OAK and SAU boxes play their Morse code, at the 1020 Hz tone real stations use. Tap again to stop.

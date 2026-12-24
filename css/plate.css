@@ -11,6 +11,8 @@
   --paper: #fefefe;
   --link: #24508f;
   --grey: #747474;
+  --pen: #2447a8;
+  --mark: #a6e3ff;
   --thick: .4em;
   /* Never under .7px: Safari on iPhones rounds thinner lines down to one screen pixel, and some then vanish */
   --thin: max(.2em, .7px);
@@ -25,6 +27,8 @@
     --paper: #000;
     --link: #8fb8e8;
     --grey: #9c9c9c;
+    --pen: #9dbcff;
+    --mark: #1b4f73;
   }
   .night svg { fill: var(--ink); }
   .night [fill="#000"] { fill: var(--ink); }
@@ -44,14 +48,14 @@
 html { -webkit-text-size-adjust: 100%; }
 body { background: var(--paper); color: var(--ink); font-family: 'Jepp Sans Plate', 'Futura', 'Century Gothic', sans-serif; }
 
-/* Fit the whole plate on screen: 1.89 is its height / width. The 20rem floor
+/* Fit the whole plate on screen: 1.89 is its height / width. The 20rem floor (16 on phones)
    lets browser zoom (Cmd +) still enlarge it. */
-body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; --gap: clamp(.6rem, 2.5vh, 2rem); --vh: 100vh; }
+body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; --gap: clamp(.6rem, 2.5vh, 2rem); --vh: 100vh; --top: 0rem; --least: 20rem; }
 @supports (height: 100dvh) { body { --vh: 100dvh; } }
-.plate { container-type: inline-size; margin: var(--gap) 0; width: min(100% - clamp(1.25rem, 8vw, 6rem), 60rem, max(20rem, (var(--vh) - 2 * var(--gap)) / 1.89)); }
+.plate { container-type: inline-size; margin: calc(var(--gap) + var(--top)) 0 var(--gap); width: min(100% - clamp(1.25rem, 8vw, 6rem), 60rem, max(var(--least), (var(--vh) - 2 * var(--gap) - var(--top)) / 1.89)); }
 /* On a computer, open larger: about three quarters of the plate shows, and the rest scrolls */
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
-  .plate { width: min(100% - clamp(1.25rem, 8vw, 6rem), 60rem, max(20rem, (var(--vh) - 2 * var(--gap)) / 1.4)); }
+  .plate { width: min(100% - clamp(1.25rem, 8vw, 6rem), 60rem, max(var(--least), (var(--vh) - 2 * var(--gap) - var(--top)) / 1.4)); }
 }
 .sheet { font-size: calc(100cqw / 111.6); line-height: 1.15; }
 b, strong { font-weight: 700; }
@@ -112,6 +116,50 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .notes ol { list-style: none; }
 .notes ol li { display: inline-block; }
 
+/* Handwritten notes for people who don't fly, in the margins so the plate itself stays realistic. Hidden until "what is this?" is tapped. */
+.sheet, .notes ol { position: relative; }
+.pen { position: absolute; left: 0; top: 0; width: 100%; height: auto; overflow: visible; pointer-events: none; z-index: 2; visibility: hidden; }
+.pen .ink, .night .pen .ink { fill: var(--pen); opacity: 0; clip-path: inset(-30% 105% -30% -5%); }
+.pen g.ink, .ask svg { stroke: var(--pen); stroke-width: 1.4; stroke-linejoin: round; }
+.pen path { fill: none; stroke: var(--pen); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+/* The circle stretches to fit the notes. 200cqw is a little more than the length of its line. */
+.pen.loop { left: -.4em; top: -.05em; width: calc(100% + .6em); height: calc(100% + .1em); }
+.pen.loop path { stroke-width: 1.4px; stroke-dasharray: 200cqw; stroke-dashoffset: 200cqw; vector-effect: non-scaling-stroke; }
+/* On phones, a highlighter swipe behind the links */
+.comms { position: relative; isolation: isolate; }
+.pen.mark { height: 100%; z-index: -1; }
+.pen.mark path { fill: var(--mark); stroke: none; clip-path: inset(0 100% 0 0); }
+/* Written in order, like a person would; --t is when each piece starts */
+.explained .pen { visibility: visible; }
+.explained .pen .ink { opacity: 1; clip-path: inset(-30% -5% -30% -5%); transition: clip-path .35s linear var(--t), opacity .05s var(--t); }
+.explained .pen path { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .35s ease-out var(--t), opacity .01s var(--t); }
+.explained .pen.loop path { transition: stroke-dashoffset 1s ease-in-out .6s, opacity .01s .6s; }
+.explained .pen.mark path { clip-path: inset(0); transition: clip-path .4s ease-in-out .4s, opacity .01s .4s; }
+.ask { position: absolute; z-index: 3; background: none; border: 0; padding: .4em; cursor: pointer; font-size: 3.4em; line-height: 1; color: var(--pen); white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+/* A bigger area to tap than the word itself */
+.ask::after { content: ''; position: absolute; inset: -10px -8px -4px; }
+.ask svg { display: block; fill: currentColor; overflow: visible; }
+.ask .h, .explained .ask .q { display: none; }
+.explained .ask .h { display: block; }
+.ask:focus-visible { outline: 2px solid var(--link); }
+.pen.wide { display: none; }
+.ask { left: -.3em; bottom: calc(100% + .1em); font-size: max(5em, 16px); transform: rotate(-1.2deg); }
+.explained .ask { left: auto; right: -.4em; bottom: calc(100% + .2em); font-size: max(3.6em, 12px); opacity: .7; }
+/* Wide enough for notes in the side margins */
+@media (min-width: 1000px) and (min-aspect-ratio: 13/10) {
+  .pen.wide { display: block; }
+  .pen.narrow { display: none; }
+  .ask { left: auto; right: calc(100% + .8em); bottom: auto; top: 0; font-size: 3.4em; transform: rotate(-3deg); }
+  .explained .ask { right: calc(100% + 1.6em); top: 4.2em; bottom: auto; font-size: 2.7em; }
+}
+@media (max-width: 999px), (max-aspect-ratio: 13/10) { body { --top: clamp(3rem, 12vw, 8rem); --least: 16rem; } .explained .pen.loop path { transition-duration: .8s, .01s; transition-delay: .85s; } }
+/* With Reduce Motion on, nothing moves: each piece fades in, in the same order */
+@media (prefers-reduced-motion: reduce) {
+  .explained .pen .ink, .explained .pen path { transition: opacity .4s var(--t); }
+  .explained .pen.loop path { transition: opacity .6s .6s; }
+  .explained .pen.mark path { transition: opacity .4s .4s; }
+}
+
 /* Plan view */
 .plan { border-bottom: var(--thick) solid; }
 .plan svg.map { display: block; width: 100%; height: auto; overflow: visible; }
@@ -169,5 +217,6 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 @media print {
   body { display: block; min-height: 0; }
   .plate { width: 4.4in; margin: .26in 0 0 .8in; break-inside: avoid; }
+  .ask, .pen { display: none !important; }
   a { text-decoration: none; }
 }
