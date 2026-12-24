@@ -33,7 +33,7 @@ The personal website of Luca Caviness, at lucaviness.com, hosted on GitHub Pages
 
 - **It should be a beautiful, accurate approach plate.** Check details against real Jeppesen plates before adding or changing them.
 - The plate keeps the same proportions on every screen and never reflows. On phones the whole plate fits the screen without scrolling, and people pinch to zoom. On a computer about three quarters shows at first and the rest scrolls.
-- The page is static, not interactive.
+- The page is static, with one hidden exception: tapping the paper airplane switches to a night chart and back. Every visit starts on the day chart. Night colors are in `css/plate.css` (`:root.night`) and `tools/plate/build.py` (`NIGHT`, for the map); check both charts after changing colors.
 - **Always use sharp corners (border-radius: 0).** The only exceptions are shapes that are rounded on real plates: the 11-1 oval, the ILS bubble and the VOR box.
 - The water stays pale blue with an outline. Jeppesen's lavender was tried and turned down.
 - Keep the wording plain. The links row is small and low-key.

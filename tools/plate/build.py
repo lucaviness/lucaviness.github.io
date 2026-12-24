@@ -57,7 +57,7 @@ RW=[((37.730499,-122.222),(37.724815,-122.204709)),((37.728699,-122.225998),(37.
 def planmap():
     import json
     s='<svg class="map" viewBox="0 0 1116 1010" role="img" aria-label="Map of an approach over the San Francisco Bay Area to Oakland Runway 12">'
-    s+='<image href="files/bay-terrain.svg" width="1116" height="1010"/>'
+    s+='<image class="by-day" href="files/bay-terrain.svg" width="1116" height="1010"/><image class="by-night" href="files/bay-terrain-night.svg" width="1116" height="1010"/>'
     g=t=''
     for i in range(0,7):
         y=(38.10-(37+20/60+i/6))*KY;m=(20+i*10)
@@ -219,6 +219,11 @@ def mins():
         s+=m((K+X)/2,y,b(f'{v}\u2032',27)+b(f'({h}\u2032)',19)+b(' -',25)+t)
     return s+'</svg>'
 
+# the night map is the day map with its colors swapped: 500, 1000, 2000, 3000 and 4000 ft, contour lines, water, shoreline
+NIGHT={'#f9e9e0':'#2b1d16','#f3d8ca':'#40291d','#eac2ae':'#5c3a28','#dfa991':'#754b34','#d2917a':'#8a5a40','#c5775a':'#8c5840','#d3e3ee':'#10273d','#6f93ab':'#3f6c8c'}
+m=(ROOT/'files/bay-terrain.svg').read_text()
+for a,b in NIGHT.items():m=m.replace(a,b)
+(ROOT/'files/bay-terrain-night.svg').write_text(m)
 t=(HERE/'page.tpl').read_text()
 for k,v in dict(MSA=msa(),PLANW=planmap(),PROFILE=profile(),MINS=mins()).items():t=t.replace('{{'+k+'}}',v)
 assert '{{' not in t
