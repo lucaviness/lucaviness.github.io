@@ -24,6 +24,10 @@ body { background: var(--paper); color: var(--ink); font-family: 'Jepp Sans Plat
 body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; --gap: clamp(.6rem, 2.5vh, 2rem); --vh: 100vh; }
 @supports (height: 100dvh) { body { --vh: 100dvh; } }
 .plate { container-type: inline-size; margin: var(--gap) 0; width: min(100% - clamp(1.25rem, 8vw, 6rem), 60rem, max(20rem, (var(--vh) - 2 * var(--gap)) / 1.87)); }
+/* On a computer, open larger: about three quarters of the plate shows, and the rest scrolls */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .plate { width: min(100% - clamp(1.25rem, 8vw, 6rem), 60rem, max(20rem, (var(--vh) - 2 * var(--gap)) / 1.4)); }
+}
 .sheet { font-size: calc(100cqw / 111.6); line-height: 1.15; }
 b, strong { font-weight: 700; }
 
