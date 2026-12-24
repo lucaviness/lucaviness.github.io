@@ -25,7 +25,7 @@ The personal website of Luca Caviness, at lucaviness.com, hosted on GitHub Pages
 
 1. Edit `page.tpl`, `build.py` or `plate.css`.
 2. Run `python3 tools/plate/build.py`.
-3. **If `css/plate.css` changed, raise the version number** in `css/plate.css?v=N` in `page.tpl` and build again. Cloudflare caches the stylesheet for 4 hours, so without this visitors keep getting the old one.
+3. **If `css/plate.css` changed, raise the version number** in `css/plate.css?v=N` in `page.tpl` and build again. Cloudflare caches the stylesheet for 4 hours, so without this visitors keep getting the old one. The same goes for the map: if its colors or shapes changed, raise `bay-terrain.svg?v=N` and `bay-terrain-night.svg?v=N` in `build.py`.
 4. **If the top of the plate changed, remake the link preview** (heading, date, links row, briefing strip, notes, or the top of the map): run `bash tools/make-preview.sh`, look at `files/preview.png`, and commit it with the change. It is the picture people see when lucaviness.com is texted or posted.
 5. Look at it with `python3 -m http.server 8000`, on both a desktop and a phone size.
 
@@ -35,7 +35,7 @@ The personal website of Luca Caviness, at lucaviness.com, hosted on GitHub Pages
 - The plate keeps the same proportions on every screen and never reflows. On phones the whole plate fits the screen without scrolling, and people pinch to zoom. On a computer about three quarters shows at first and the rest scrolls.
 - The page is static, with two hidden exceptions that nothing on the page mentions. Tapping the ILS, OAK or SAU box plays its Morse code (the buttons are placed in `page.tpl`; move them if the boxes move in `build.py`). Tapping the paper airplane switches to a night chart and back. The choice survives a reload (kept in `sessionStorage`), but a new visit starts on the day chart. Night colors are in `css/plate.css` (`:root.night`) and `tools/plate/build.py` (`NIGHT`, for the map); check both charts after changing colors.
 - **Always use sharp corners (border-radius: 0).** The only exceptions are shapes that are rounded on real plates: the 11-1 oval, the ILS bubble and the VOR box.
-- The water stays pale blue with an outline. Jeppesen's lavender was tried and turned down.
+- The water stays pale blue with an outline. The blue, `#d6effb`, is matched to Jeppesen's Oakland ILS or LOC Rwy 12 plate. Jeppesen's lavender was tried and turned down.
 - It prints as one 5.5 x 8.5 inch page, always as the day chart, with room for binder holes on the left.
 - Keep the wording plain. The links row is small and low-key.
 - Invented on purpose: SNRAF, BAINN and its 900′, MTTAM, the missed approach (it uses the real Sausalito VOR; radials on the VORs here are true minus 17, courses elsewhere true minus 13), TILDN and its alternate hold (boxed like the one on Jeppesen's Portland ILS or LOC Rwy 10R), and the names MAINE, SIMMS and BEARS (at the real fixes RAIDR, ALCAT and PLAZA). Most other numbers come from the FAA's Oakland ILS or LOC Rwy 12 plate.
