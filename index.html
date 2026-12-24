@@ -106,7 +106,7 @@
             </main>
 
             <footer class="foot">
-                <p>CHANGES: Night mode and morse code.</p>
+                <p>CHANGES: Night mode and ident.</p>
                 <p>© LUCAVINESS, 2026. NOT FOR NAVIGATION.</p>
             </footer>
         </div>
