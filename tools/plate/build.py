@@ -278,6 +278,7 @@ def pen():
         g,W=ink(l);return f'<svg class="{c}" viewBox="-4 -52 {W+8:.0f} 76" style="width:{(W+8)*K:.2f}em" aria-hidden="true">{g}</svg>'
     ask=label('q','what is this?')+label('h','hide')
     defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+''.join(f'<path id="h-{k}" d="{v["d"]}"/>' for k,v in HAND.items())+'</defs></svg>'
+    bears=lambda:f'<path style="{at(.4)}" pathLength="1" d="{ring("bears",602,873,744,950)}"/>'   # a loose circle around BEARS
     # each call draws after the one before it, so the order here is the order people see
     w=note(.45,-60,20,-3,'end','This is an approach plate,','the chart pilots use to','land in bad weather.')+arrow(.2,'to_luca',(-46,90),(-8,36))
     w+=note(.25,1160,84,-3,'start','my links')+arrow(.2,'left',(1152,78),(1124,95))
@@ -285,7 +286,7 @@ def pen():
     w+=note(.18,-75,350,-2,'end','me')+arrow(.2,'right',(-70,338),(-38,356))
     W=note(.4,-75,505,2,'end','summers growing up')+arrow(.2,'to_maine',(-66,502),(116,508))
     W+=note(.3,-75,752,-1,'end','best Bay Area','sunset run spots',edge=.25)+arrow(.2,'to_mttam',(-64,757),(70,748))+arrow(.35,'to_tildn',(-168,810),(36,1264))
-    W+=note(.25,1160,800,2,'start','Go Bears')+arrow(.25,'to_bears',(1150,792),(728,898))
+    W+=note(.25,1160,800,2,'start','Go Bears')+arrow(.25,'to_bears',(1150,792),(757,895))+bears()
     W+=note(.25,1160,905,-2,'start','what\u2019s next')+arrow(.25,'to_bainn',(1150,898),(800,955))
     clock[0]=0
     n=note(.65,8,-76,-1.2,'start','This is an approach plate, the chart','pilots use to land in bad weather.',fs=43,lh=47)
@@ -296,7 +297,7 @@ def pen():
     M+=note(.2,36,570,-2,'start','summers','growing up',lh=36)
     M+=note(.3,12,850,-2,'start','best Bay Area','sunset run spots',fs=28,lh=37,edge=.6)+arrow(.2,'short',(48,822),(82,784))+arrow(.35,'long',(14,900),(42,1256))
     M+=note(.25,640,862,-2,'start','Go Bears')
-    M+=f'<path style="{at(.4)}" pathLength="1" d="{ring("bears",602,873,744,950)}"/>'   # a loose circle around BEARS
+    M+=bears()
     M+=note(.25,846,950,-2,'start','what\u2019s next',fs=32)+arrow(.2,'left',(840,943),(801,959))
     # W and M sit on the map itself, so they stay on their fixes when the rows above it change height; their y is still counted from the top of the plate
     svg=lambda c,x,box='0 0 1116 100':f'<svg class="pen {c}" viewBox="{box}">{x}</svg>'
