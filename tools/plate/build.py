@@ -301,7 +301,7 @@ def pen():
     M+=note(.25,846,950,-2,'start','what\u2019s next',fs=32)+arrow(.2,'left',(840,943),(801,959))
     # W and M sit on the map itself, so they stay on their fixes when the rows above it change height; their y is still counted from the top of the plate
     svg=lambda c,x,box='0 0 1116 100':f'<svg class="pen {c}" viewBox="{box}">{x}</svg>'
-    loop=f'<path style="{wide.replace("--t","--wide")};{narrow.split(";")[0].replace("--t","--narrow")}" d="{ring("notes",-3,-6,102.6,113,.055,.45)}"/>'   # in percent of the notes
+    loop=f'<path style="{wide.replace("--t","--wide")};{narrow.split(";")[0].replace("--t","--narrow")}" d="{ring("notes",-21.4,-2.4,730.5,45.2,.055,.45)}"/>'   # in a 712 x 40 box, the shape of the notes; a square box stretched to fit blurs while it draws
     return mark,loop,ask,defs+svg('wide',w)+svg('narrow',n),svg('wide',W,'2 392 1112 1006')+svg('narrow',M,'3 380 1110 1004')
 
 # the night map is the day map with its colors swapped: 500, 1000, 2000, 3000 and 4000 ft, contour lines, water, shoreline

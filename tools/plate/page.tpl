@@ -46,7 +46,7 @@
             <main class="frame">
                 <p class="side strip" style="top: 9em" aria-hidden="true"><span>BRIEFING STRIP</span></p>
                 <nav class="comms" aria-label="Contact">
-                    <svg class="pen narrow mark" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path style="{{MARK}}" d="M.9 21C14 13 31 17 48 13C66 9 83 15 98.7 10L99.4 34L98.9 58L99.2 83C82 88 64 83 47 88C30 91 15 86 1.3 91L.7 66L1.2 44Z"/></svg>
+                    <svg class="pen narrow mark" viewBox="0 0 1116 40" preserveAspectRatio="none" aria-hidden="true"><path style="{{MARK}}" d="M10 8.4C156.2 5.2 346 6.8 535.7 5.2C736.6 3.6 926.3 6 1101.5 4L1109.3 13.6L1103.7 23.2L1107.1 33.2C915.1 35.2 714.2 33.2 524.5 35.2C334.8 36.4 167.4 34.4 14.5 36.4L7.8 26.4L13.4 17.6Z"/></svg>
                     <div class="cell"><a class="v" href="https://lucandjeremi.substack.com" target="_blank" rel="noopener noreferrer">Newsletter</a></div>
                     <div class="cell"><a class="v" href="https://x.com/lucaviness" target="_blank" rel="noopener noreferrer">Twitter</a></div>
                     <div class="cell"><a class="v" href="https://www.linkedin.com/in/lucaviness/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
@@ -68,7 +68,7 @@
                         <div class="notes" role="group" aria-label="Notes">
                             <ul><li>Alt Set: INCHES</li><li>Trans level: FL 180</li><li>Trans alt: 18000′</li></ul>
                             <p>DME required. From MAINE: RNAV 1-GPS required.</p>
-                            <ol><svg class="pen loop" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{{LOOP}}</svg><li>1. Private pilot, instrument rated.</li> <li>2. Operations Research and Public Policy at UC Berkeley.</li> <li>3. Incoming consultant at Bain &amp; Company.</li> <li>4. Ultimate, trumpet, orienteering.</li></ol>
+                            <ol><svg class="pen loop" viewBox="0 0 712 40" preserveAspectRatio="none" aria-hidden="true">{{LOOP}}</svg><li>1. Private pilot, instrument rated.</li> <li>2. Operations Research and Public Policy at UC Berkeley.</li> <li>3. Incoming consultant at Bain &amp; Company.</li> <li>4. Ultimate, trumpet, orienteering.</li></ol>
                         </div>
                     </div>
                     <div class="msa">{{MSA}}</div>
